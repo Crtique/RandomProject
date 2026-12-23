@@ -150,4 +150,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   throwForce: 20
+  maxChargeTime: 5
+  maxThrowMultiplier: 2
   maxDistance: 3

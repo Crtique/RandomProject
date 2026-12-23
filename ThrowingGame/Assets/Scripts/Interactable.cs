@@ -2,16 +2,22 @@ using UnityEngine;
 
 public class Interactable : MonoBehaviour
 {
-    [SerializeField] private float throwForce = 600f;
-    [SerializeField] private float maxDistance = 3f;
-    float distnace;
+    [Header("Throwing Settings")]
+    [SerializeField] private float throwForce; // The force it takes to throw and object
+    [SerializeField] private float maxChargeTime = 2f;  // The hights Time to charge up
+    [SerializeField] private float maxThrowMultiplier = 2f; // the highest multiplier to throw and object
 
-    bool isHolding = false;
+    [Header("Pick Up Settings")]
+    [SerializeField] private float maxDistance = 3f; // The farthest distance to pick up something
 
-    TempParent tempParent;
-    Rigidbody rb;
+    private float distnace;     // Used to calculate the distance the plaeyr is from objects
+    [SerializeField] private float chargeTime;   // The time it takes to charge up a throw
 
-    Vector3 objectPos;
+    private bool isHolding = false;     // Bool to check weather we are holding the object or not
+    public bool isCharging = false;    // Bool to check if we are currently charging or not
+
+    TempParent tempParent;  // Refrence to the TempParent singleton
+    Rigidbody rb;           // Refrence to objects Ridigidbody
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -42,7 +48,7 @@ public class Interactable : MonoBehaviour
 
             // Disable Physics
             rb.useGravity = false;
-            rb.detectCollisions = true;
+            rb.isKinematic = true;
 
             // Attach object to the holding posistion of the player
             this.transform.SetParent(tempParent.transform);
@@ -51,11 +57,6 @@ public class Interactable : MonoBehaviour
     }
 
     private void OnMouseUp()
-    {
-        Drop();
-    }
-
-    private void OnMouseExit()
     {
         Drop();
     }
@@ -70,14 +71,25 @@ public class Interactable : MonoBehaviour
             return;
         }
 
-        rb.linearVelocity = Vector3.zero;
-        rb.angularVelocity = Vector3.zero;
-
-        if (Input.GetMouseButtonDown(1))
+        // Start the charged throwing 
+        if (Input.GetMouseButton(1))
         {
-            // Throw
-            rb.AddForce(tempParent.transform.forward * throwForce, ForceMode.Impulse);
-            Drop();
+            isCharging = true;
+            chargeTime = 0f;
+        }
+
+        // increase the charge time
+        if (isCharging && Input.GetMouseButton(1))
+        {
+            chargeTime += Time.deltaTime;
+
+            chargeTime = Mathf.Clamp(chargeTime, 0f, maxChargeTime);
+        }
+
+        // Once the mouse button is lifted trhow the object
+        if (isCharging && Input.GetMouseButtonUp(1))
+        {
+            Throw();
         }
     }
 
@@ -85,11 +97,38 @@ public class Interactable : MonoBehaviour
     {
         if (isHolding)
         {
+            if (!isHolding) return;
+
             isHolding = false;
-            objectPos = this.transform.position;
-            this.transform.position = objectPos;
-            this.transform.SetParent(null);
+
+            // Detach from the player.
+            transform.SetParent(null);
+
+            // Re-enable physics.
+            rb.isKinematic = false;
             rb.useGravity = true;
         }
+    }
+
+    private void Throw()
+    {
+        if (!isHolding) return;
+
+        // calculate the strength of the throw
+        float chargePercent = chargeTime / maxChargeTime;
+
+        float finalThrowForce = throwForce * Mathf.Lerp(1f, maxThrowMultiplier, chargePercent);
+
+        // store the driection we are throwing in
+        Vector3 throwDirection = tempParent.transform.forward;
+
+        // Drop the object
+        Drop();
+
+        // Apply the throwing force
+        rb.AddForce(throwDirection * finalThrowForce, ForceMode.Impulse);
+
+        // reset chargeTime
+        chargeTime = 0f;
     }
 }
