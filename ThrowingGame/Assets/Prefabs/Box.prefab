@@ -149,5 +149,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e73d98b4ad1388d49b9bc8beec7cfea7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  throwForce: 1
+  throwForce: 20
   maxDistance: 3

@@ -29,19 +29,24 @@ public class Interactable : MonoBehaviour
 
     private void OnMouseDown()
     {
+        // Check if the holding posistion exist
+        if (tempParent == null) return;
+
+        // Calculate distance to the player
         distnace = Vector3.Distance(this.transform.position, tempParent.transform.position);
 
         // Pickup object
-        if (tempParent != null)
+        if (distnace <= maxDistance && !isHolding)
         {
-            if (distnace <= maxDistance)
-            {
-                isHolding = true;
-                rb.useGravity = false;
-                rb.detectCollisions = true;
+            isHolding = true;
 
-                this.transform.SetParent(tempParent.transform);
-            }
+            // Disable Physics
+            rb.useGravity = false;
+            rb.detectCollisions = true;
+
+            // Attach object to the holding posistion of the player
+            this.transform.SetParent(tempParent.transform);
+
         }
     }
 
@@ -62,6 +67,7 @@ public class Interactable : MonoBehaviour
         if (distnace >= maxDistance)
         {
             Drop();
+            return;
         }
 
         rb.linearVelocity = Vector3.zero;
