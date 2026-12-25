@@ -3,17 +3,17 @@ using UnityEngine;
 public class Interactable : MonoBehaviour
 {
     [Header("Throwing Settings")]
-    [SerializeField] private float throwForce; // The force it takes to throw and object
-    [SerializeField] private float maxChargeTime = 2f;  // The hights Time to charge up
-    [SerializeField] private float maxThrowMultiplier = 2f; // the highest multiplier to throw and object
+    [SerializeField] private float throwForce;         // The force it takes to throw and object
+    [SerializeField] private float maxChargeTime;      // The hights Time to charge up
+    [SerializeField] private float maxThrowMultiplier; // the highest multiplier to throw and object
 
     [Header("Pick Up Settings")]
     [SerializeField] private float maxDistance = 3f; // The farthest distance to pick up something
 
-    private float distnace;     // Used to calculate the distance the plaeyr is from objects
-    [SerializeField] private float chargeTime;   // The time it takes to charge up a throw
+    private float distnace;    // Used to calculate the distance the plaeyr is from objects
+    public float chargeTime;   // The time it takes to charge up a throw
 
-    private bool isHolding = false;     // Bool to check weather we are holding the object or not
+    private bool isHolding = false;    // Bool to check weather we are holding the object or not
     public bool isCharging = false;    // Bool to check if we are currently charging or not
 
     TempParent tempParent;  // Refrence to the TempParent singleton
@@ -72,10 +72,12 @@ public class Interactable : MonoBehaviour
         }
 
         // Start the charged throwing 
-        if (Input.GetMouseButton(1))
+        if (Input.GetMouseButtonDown(1))
         {
             isCharging = true;
             chargeTime = 0f;
+
+            Debug.Log("Started charging");
         }
 
         // increase the charge time
@@ -89,7 +91,9 @@ public class Interactable : MonoBehaviour
         // Once the mouse button is lifted trhow the object
         if (isCharging && Input.GetMouseButtonUp(1))
         {
+            Debug.Log("Throwing with charge: " + chargeTime);
             Throw();
+            return;
         }
     }
 
@@ -119,6 +123,10 @@ public class Interactable : MonoBehaviour
 
         float finalThrowForce = throwForce * Mathf.Lerp(1f, maxThrowMultiplier, chargePercent);
 
+        Debug.Log("Charge Time: " + chargeTime);
+        Debug.Log("Charge Percentage: " + chargePercent * 100f + "%");
+        Debug.Log("Final Throw Force: " + finalThrowForce);
+
         // store the driection we are throwing in
         Vector3 throwDirection = tempParent.transform.forward;
 
@@ -130,5 +138,6 @@ public class Interactable : MonoBehaviour
 
         // reset chargeTime
         chargeTime = 0f;
+        isCharging = false;
     }
 }

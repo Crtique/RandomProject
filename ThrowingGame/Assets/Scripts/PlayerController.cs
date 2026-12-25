@@ -10,7 +10,6 @@ public class PlayerController : MonoBehaviour
     [Header("Jump & Ground Slam Control")]
     [SerializeField] float jumpHeight = 15f;
     [SerializeField] float jumpCooldown;
-    [SerializeField] float slamSpeed = 20f;
     [SerializeField] float slamCooldown;
 
     [Header("Ground Control")]

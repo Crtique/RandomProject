@@ -149,7 +149,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e73d98b4ad1388d49b9bc8beec7cfea7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  throwForce: 20
-  maxChargeTime: 5
-  maxThrowMultiplier: 2
+  throwForce: 10
+  maxChargeTime: 2
+  maxThrowMultiplier: 5
   maxDistance: 3
+  chargeTime: 0
+  isCharging: 0
