@@ -3,36 +3,32 @@ using UnityEngine;
 public class PlayerController : MonoBehaviour
 {
     // -- Declare Variables -- //
-    [Header("Player Control")]
-    [SerializeField] float moveSpeed = 10f;
-    [SerializeField] Transform orientation;
+    [Header("Player Settings")]
+    [SerializeField] private float moveSpeed = 10f;
+    [SerializeField] private float maxAirSpeed = 15f;    
 
-    [Header("Jump & Ground Slam Control")]
-    [SerializeField] float jumpHeight = 15f;
-    [SerializeField] float jumpCooldown;
-    [SerializeField] float slamCooldown;
+    [Header("Jump Settings")]
+    [SerializeField] private float jumpHeight = 15f;
+    [SerializeField] private float jumpCooldown;
 
-    [Header("Ground Control")]
-    [SerializeField] float playerHeight;
-    [SerializeField] float GDrag = 5f;
-    [SerializeField] LayerMask groundMask;
+    [Header("Ground Check Settings")]
+    [SerializeField] private float playerHeight;
+    [SerializeField] private float GDrag = 5f;
 
-    [SerializeField] float bhopWindow = 0.1f;
-    [SerializeField] float maxAirSpeed = 100f;
+    [Header("Refrances")]
+    [SerializeField] private LayerMask groundMask;
+    [SerializeField] private Transform orientation;
 
+    // -- Direction and Inputs -- //
     Vector3 move;
     float moveX;
     float moveY;
 
+    // -- Boolean Variables -- //
     bool ableToJump = true;
     bool isGrounded;
 
-    float lastGroundedTime;
-
-    bool wasGrounded;
-    bool PreserveSpeed => Input.GetKey(KeyCode.Space) && Time.time - lastGroundedTime < bhopWindow;
-
-    // -- Components -- //
+    // -- Refrences -- //
     private Rigidbody rb;
 
     private void Awake()
@@ -40,7 +36,6 @@ public class PlayerController : MonoBehaviour
         rb = GetComponent<Rigidbody>();
         rb.freezeRotation = true;
     }
-
 
     // Update is called once per frame
     void Update()
@@ -50,7 +45,6 @@ public class PlayerController : MonoBehaviour
         SpeedControl();
         GroundFriction();
     }
-
 
     private void FixedUpdate()
     {
@@ -62,24 +56,17 @@ public class PlayerController : MonoBehaviour
     {
         // Check if the player is grounded
         isGrounded = Physics.Raycast(transform.position, Vector3.down, playerHeight * 0.5f + 0.2f, groundMask);
-
-        if (isGrounded && !wasGrounded)
-        {
-            lastGroundedTime = Time.time;
-            ableToJump = true;
-        }
-
-        wasGrounded = isGrounded;
     }
 
     // ----- INPUT SYSTEM CONTROL ----- //
     void Inputs()
     {
+        // Grab the inputs of the Horizontal and Veritcal axis
         moveX = Input.GetAxisRaw("Horizontal");
         moveY = Input.GetAxisRaw("Vertical");
 
-        // When to jump
-        if (Input.GetKey(KeyCode.Space) && ableToJump && isGrounded)
+        // Jumpping Input
+        if (Input.GetKeyDown(KeyCode.Space) && ableToJump && isGrounded)
         {
             ableToJump = false;
 
@@ -95,6 +82,7 @@ public class PlayerController : MonoBehaviour
         // Calculate movement direction
         move = orientation.forward * moveY + orientation.right * moveX;
 
+        // When we are grounded allow the player to move
         if (isGrounded)
             rb.AddForce(10f * moveSpeed * move, ForceMode.Force);
         else
@@ -132,13 +120,10 @@ public class PlayerController : MonoBehaviour
         rb.linearVelocity = new Vector3(newFlatVel.x, rb.linearVelocity.y, newFlatVel.z);
     }
 
-    // ----- HANDLE GROUND FRICTION FOR BETTER BHOP ----- //
+    // ----- HANDLE GROUND FRICTION ----- //
     void GroundFriction()
     {
         if (!isGrounded) return;
-
-        // if bhopping, don't apply friction
-        if (PreserveSpeed) return;
 
         Vector3 flatVel = new Vector3(rb.linearVelocity.x, 0, rb.linearVelocity.z);
 
@@ -174,7 +159,6 @@ public class PlayerController : MonoBehaviour
     {
         // Exit Function
         if (!isGrounded) return;
-        if (PreserveSpeed) return;
 
         Vector3 flatVel = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
 

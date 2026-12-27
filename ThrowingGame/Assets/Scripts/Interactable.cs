@@ -50,7 +50,7 @@ public class Interactable : MonoBehaviour
             rb.useGravity = false;
             rb.isKinematic = true;
 
-            // Attach object to the holding posistion of the player
+            // Attach object to the holding posistion of the playerw
             this.transform.SetParent(tempParent.transform);
 
         }

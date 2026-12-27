@@ -764,17 +764,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moveSpeed: 10
+  maxAirSpeed: 15
   orientation: {fileID: 736617056}
   jumpHeight: 5
   jumpCooldown: 1
-  slamCooldown: 0
   playerHeight: 2
   GDrag: 5
   groundMask:
     serializedVersion: 2
     m_Bits: 8
-  bhopWindow: 0.1
-  maxAirSpeed: 100
 --- !u!54 &675999531
 Rigidbody:
   m_ObjectHideFlags: 0
