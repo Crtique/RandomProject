@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Interactable : MonoBehaviour
 {
@@ -10,6 +11,9 @@ public class Interactable : MonoBehaviour
     [Header("Pick Up Settings")]
     [SerializeField] private float maxDistance = 3f; // The farthest distance to pick up something
 
+    [Header("UI Settings")]
+    [SerializeField] private Image fillBar; // fillbar for when we are charging up to throw
+
     private float distnace;    // Used to calculate the distance the plaeyr is from objects
     public float chargeTime;   // The time it takes to charge up a throw
 
@@ -19,11 +23,24 @@ public class Interactable : MonoBehaviour
     TempParent tempParent;  // Refrence to the TempParent singleton
     Rigidbody rb;           // Refrence to objects Ridigidbody
 
+    private void Awake()
+    {
+        // Auto assign the fill bar to all object that are able to be thrown
+        // Being objects that have this script
+        GameObject fillBarObj = GameObject.Find("Chargebar");
+        if (fillBarObj != null)
+        {
+            fillBar = fillBarObj.GetComponent<Image>();
+        }
+    }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         rb = GetComponent<Rigidbody>();
         tempParent = TempParent.Instance;
+
+        // Set the fill bar to zero no mater what
+        fillBar.fillAmount = 0f;
     }
 
     // Update is called once per frame
@@ -86,6 +103,9 @@ public class Interactable : MonoBehaviour
             chargeTime += Time.deltaTime;
 
             chargeTime = Mathf.Clamp(chargeTime, 0f, maxChargeTime);
+
+            // Begin filling up the fillBar
+            fillBar.fillAmount = chargeTime;
         }
 
         // Once the mouse button is lifted trhow the object
@@ -93,6 +113,9 @@ public class Interactable : MonoBehaviour
         {
             Debug.Log("Throwing with charge: " + chargeTime);
             Throw();
+            
+            // Reset fillBar after we have thrown the object
+            fillBar.fillAmount = 0f;
             return;
         }
     }

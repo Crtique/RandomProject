@@ -3,12 +3,16 @@
   "WorkspaceRootPath": "C:\\Users\\je4vo\\Documents\\GitHub\\RandomProject\\ThrowingGame\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{5A6C9658-12D3-A7DC-A012-A7D9C2439116}|Assembly-CSharp.csproj|C:\\Users\\je4vo\\Documents\\GitHub\\RandomProject\\ThrowingGame\\assets\\scripts\\playercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{5A6C9658-12D3-A7DC-A012-A7D9C2439116}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\playercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{5A6C9658-12D3-A7DC-A012-A7D9C2439116}|Assembly-CSharp.csproj|c:\\users\\je4vo\\documents\\github\\randomproject\\throwinggame\\assets\\scripts\\interactable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{5A6C9658-12D3-A7DC-A012-A7D9C2439116}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\interactable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5A6C9658-12D3-A7DC-A012-A7D9C2439116}|Assembly-CSharp.csproj|c:\\users\\je4vo\\documents\\github\\randomproject\\throwinggame\\assets\\scripts\\collisiondetection.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5A6C9658-12D3-A7DC-A012-A7D9C2439116}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\collisiondetection.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5A6C9658-12D3-A7DC-A012-A7D9C2439116}|Assembly-CSharp.csproj|C:\\Users\\je4vo\\Documents\\GitHub\\RandomProject\\ThrowingGame\\assets\\scripts\\playercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5A6C9658-12D3-A7DC-A012-A7D9C2439116}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\playercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{5A6C9658-12D3-A7DC-A012-A7D9C2439116}|Assembly-CSharp.csproj|C:\\Users\\je4vo\\Documents\\GitHub\\RandomProject\\ThrowingGame\\assets\\scripts\\tempparent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -22,7 +26,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 4,
           "Children": [
             {
               "$type": "Bookmark",
@@ -30,7 +34,20 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
+              "Title": "CollisionDetection.cs",
+              "DocumentMoniker": "C:\\Users\\je4vo\\Documents\\GitHub\\RandomProject\\ThrowingGame\\Assets\\Scripts\\CollisionDetection.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\CollisionDetection.cs",
+              "ToolTip": "C:\\Users\\je4vo\\Documents\\GitHub\\RandomProject\\ThrowingGame\\Assets\\Scripts\\CollisionDetection.cs",
+              "RelativeToolTip": "Assets\\Scripts\\CollisionDetection.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-28T07:47:29.415Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
               "Title": "PlayerController.cs",
               "DocumentMoniker": "C:\\Users\\je4vo\\Documents\\GitHub\\RandomProject\\ThrowingGame\\Assets\\Scripts\\PlayerController.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\PlayerController.cs",
@@ -38,12 +55,11 @@
               "RelativeToolTip": "Assets\\Scripts\\PlayerController.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAARAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-25T19:30:59.625Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-25T19:30:59.625Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "TempParent.cs",
               "DocumentMoniker": "C:\\Users\\je4vo\\Documents\\GitHub\\RandomProject\\ThrowingGame\\Assets\\Scripts\\TempParent.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\TempParent.cs",
@@ -51,18 +67,17 @@
               "RelativeToolTip": "Assets\\Scripts\\TempParent.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAdAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-23T16:20:36.627Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-23T16:20:36.627Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 0,
               "Title": "Interactable.cs",
               "DocumentMoniker": "C:\\Users\\je4vo\\Documents\\GitHub\\RandomProject\\ThrowingGame\\Assets\\Scripts\\Interactable.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Interactable.cs",
               "ToolTip": "C:\\Users\\je4vo\\Documents\\GitHub\\RandomProject\\ThrowingGame\\Assets\\Scripts\\Interactable.cs",
               "RelativeToolTip": "Assets\\Scripts\\Interactable.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAMAAAAAAAAAAAA6wBgAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-23T16:05:24.962Z",
               "EditorCaption": ""
