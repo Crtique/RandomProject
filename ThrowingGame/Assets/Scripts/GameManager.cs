@@ -9,6 +9,8 @@ public class GameManager : MonoBehaviour
     [Header("Game Settings")]
     [SerializeField] private float timeRemaining;
     [SerializeField] private TextMeshProUGUI timerText;
+    [SerializeField] private Canvas gameOver;
+    [SerializeField] private Canvas playerUI;
 
     private void Awake()
     {
@@ -22,6 +24,9 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         Time.timeScale = 1.0f;
+
+        gameOver.enabled = false;
+        playerUI.enabled = true;
     }
 
     // Update is called once per frame
@@ -38,5 +43,20 @@ public class GameManager : MonoBehaviour
 
             timerText.text = string.Format("{0}:{1:00}", minutes, seconds);
         }
+        if (timeRemaining == 0.0f)
+        {
+            GameOver();
+        }
+    }
+
+    void GameOver()
+    {
+        Time.timeScale = 0.0f;
+
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
+        gameOver.enabled = true;
+        playerUI.enabled = false;
     }
 }
